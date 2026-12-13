@@ -106,6 +106,11 @@ export interface WorkItem {
   href?: string;
   /** A case page on wimco.se, e.g. "/referenser/voccleaning/". Shown as "Läs caset". */
   caseHref?: string;
+  /**
+   * The client's latest annual turnover (omsättning, in tkr) from its annual report, e.g. on allabolag.se.
+   * Never shown on the site; it only decides the order: largest first, cases without it (concepts) last.
+   */
+  revenue?: { tkr: number; year: number };
   /** One or two sentences on the case, shown on the card. */
   summary?: string;
   /** What Wimco did. */
@@ -148,6 +153,12 @@ export interface WorkContent {
   /** Label of the floating cards around the screenshot. "{name}" is replaced. */
   orbitLabel: string;
   next: { title: string; body: string; cta: LinkItem };
+  /** How many cases the start page shows (the largest clients); the rest are on /referenser/. */
+  homeCount: number;
+  /** Link from the start page to /referenser/. "{count}" is replaced with the number of cases. */
+  all: LinkItem;
+  /** Heading and intro of /referenser/. */
+  page: { title: string; lede: string; metaTitle: string; metaDescription: string };
   items: WorkItem[];
 }
 
