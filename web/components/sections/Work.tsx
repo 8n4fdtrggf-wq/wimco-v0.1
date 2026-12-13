@@ -1,20 +1,58 @@
 'use client';
 
-import { useState } from 'react';
-import type { WorkContent } from '@/content/types';
+import { useEffect, useRef } from 'react';
+import type { WorkContent, WorkItem } from '@/content/types';
 import { cx } from '@/lib/css';
-import { CaseOrbit } from '@/components/work/CaseOrbit';
 import styles from './Work.module.css';
 
 /**
- * Referenser: real sites Wimco built. Each one is its screenshot with small live cards floating
- * around it (components/work/CaseOrbit.tsx); the screenshot links to the case once it has settled.
- * The list beside it switches which reference is shown; items come from content/site.ts.
+ * Referenser som en scroll stack: ett stort kort per case. Korten är sticky, så nästa kort glider
+ * upp och lägger sig ovanpå när man scrollar, och de underliggande krymper lite bakåt.
+ * Staplingen sköts av CSS (position: sticky); skriptet lägger bara till krympningen och stängs av
+ * vid prefers-reduced-motion. Innehållet kommer från content/site.ts (work.items).
  */
 export function Work({ content }: { content: WorkContent }) {
-  const [active, setActive] = useState(0);
-  const item = content.items[active];
-  const many = content.items.length > 1;
+  const listRef = useRef<HTMLOListElement>(null);
+  const total = content.items.length;
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const slots = Array.from(list.querySelectorAll<HTMLElement>('[data-slot]'));
+    const cards = slots.map((s) => s.querySelector<HTMLElement>('[data-card]')!);
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (reduce.matches) {
+        cards.forEach((c) => { c.style.transform = ''; c.style.setProperty('--shade', '0'); });
+        return;
+      }
+      const rects = slots.map((s) => s.getBoundingClientRect());
+      cards.forEach((card, i) => {
+        // Hur många av korten efter detta har glidit upp över det (0 → 1 per kort).
+        let depth = 0;
+        for (let j = i + 1; j < slots.length; j++) {
+          const covered = (rects[i].bottom - rects[j].top) / rects[i].height;
+          depth += Math.min(1, Math.max(0, covered));
+        }
+        card.style.transform = depth ? `scale(${1 - Math.min(depth, 3) * 0.045})` : '';
+        card.style.setProperty('--shade', String(Math.min(depth, 3) * 0.06));
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    reduce.addEventListener('change', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      reduce.removeEventListener('change', onScroll);
+    };
+  }, []);
 
   return (
     <section id="referenser" className={cx('section', styles.work)} aria-labelledby="referenser-title">
@@ -30,79 +68,96 @@ export function Work({ content }: { content: WorkContent }) {
           )}
         </div>
 
-        <div className={styles.stage}>
-          <div className={styles.orbit} data-rise="">
-            <CaseOrbit
-              items={content.items}
-              active={active}
-              screenLabel={content.screenLabel}
-              orbitLabel={content.orbitLabel}
-              readCase={content.readCase}
-            />
-          </div>
+        <ol ref={listRef} className={styles.stack} aria-label={content.listLabel}>
+          {content.items.map((item, i) => (
+            <li key={item.id} className={styles.slot} data-slot="" style={{ ['--i' as string]: i }}>
+              <Card item={item} index={i} total={total} content={content} />
+            </li>
+          ))}
+        </ol>
 
-          <div className={styles.side} data-rise="">
-            <p className={cx(styles.label, 'mono')}>
-              <span>{content.listLabel}</span>
-              <span>
-                {String(active + 1).padStart(2, '0')} / {String(content.items.length).padStart(2, '0')}
-              </span>
-            </p>
-            <ul className={styles.list}>
-              {content.items.map((w, i) => (
-                <li key={w.id}>
-                  {many ? (
-                    <button type="button" className={styles.pick} aria-pressed={i === active} onClick={() => setActive(i)}>
-                      <b>{w.name}</b>
-                      <small>{w.about}</small>
-                    </button>
-                  ) : (
-                    <div className={styles.pick} data-only="">
-                      <b>{w.name}</b>
-                      <small>{w.about}</small>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.detail} aria-live="polite">
-              <ul className={styles.did} aria-label={`${content.didLabel}: ${item.name}`}>
-                {item.did.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-              {item.caseHref && (
-              <a className={styles.visit} href={item.caseHref}>
-                {content.readCase}
-                <span className="sr-only">: {item.name}</span>
-                <i aria-hidden="true">→</i>
-              </a>
-              )}
-              {item.href && (
-              <a className={styles.visit} href={item.href} target="_blank" rel="noopener">
-                {content.visit}
-                <span className="sr-only"> {item.name}</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                  <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-              )}
-            </div>
-
-            <a className={styles.next} href={content.next.cta.href}>
-              <span>
-                <b>{content.next.title}</b>
-                <small>{content.next.body}</small>
-              </span>
-              <em>
-                {content.next.cta.label}
-                <i aria-hidden="true">→</i>
-              </em>
-            </a>
-          </div>
-        </div>
+        <a className={styles.next} href={content.next.cta.href}>
+          <span>
+            <b>{content.next.title}</b>
+            <small>{content.next.body}</small>
+          </span>
+          <em>
+            {content.next.cta.label}
+            <i aria-hidden="true">→</i>
+          </em>
+        </a>
       </div>
     </section>
+  );
+}
+
+function Card({ item, index, total, content }: { item: WorkItem; index: number; total: number; content: WorkContent }) {
+  const phone = item.frame === 'phone';
+  const label = content.screenLabel.replace('{name}', item.name);
+  const img = (
+    <img
+      src={item.image.src}
+      width={item.image.width}
+      height={item.image.height}
+      alt={label}
+      loading={index === 0 ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  );
+
+  return (
+    <article className={cx(styles.card, phone && styles.isPhone)} data-card="" aria-labelledby={`case-${item.id}`}>
+      <div className={styles.media}>
+        {phone ? (
+          <div className={styles.phone}>{img}</div>
+        ) : (
+          <div className={styles.browser}>
+            <div className={styles.bar} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <span>{item.host}</span>
+            </div>
+            {img}
+          </div>
+        )}
+      </div>
+
+      <div className={styles.body}>
+        <p className={cx(styles.meta, 'mono')}>
+          <span>
+            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+          <span>{item.about}</span>
+        </p>
+        <h3 id={`case-${item.id}`} className={styles.name}>
+          {item.caseHref ? <a href={item.caseHref}>{item.name}</a> : item.name}
+        </h3>
+        {item.summary && <p className={styles.summary}>{item.summary}</p>}
+        <ul className={styles.did} aria-label={`${content.didLabel}: ${item.name}`}>
+          {item.did.map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+        <div className={styles.links}>
+          {item.caseHref && (
+            <a className={styles.read} href={item.caseHref}>
+              {content.readCase}
+              <span className="sr-only">: {item.name}</span>
+              <i aria-hidden="true">→</i>
+            </a>
+          )}
+          {item.href && (
+            <a className={styles.visit} href={item.href} target="_blank" rel="noopener">
+              {content.visit}
+              <span className="sr-only"> {item.name}</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -238,6 +238,7 @@ export const build: BuildContent = {
  */
 export const work: WorkContent = {
   title: 'Se vad vi har byggt åt andra.',
+  lede: 'Riktiga sajter för riktiga företag. Varje case visar vad vi gjorde: design, teknik, SEO och konvertering.',
   listLabel: 'Referenser',
   didLabel: 'Vi gjorde',
   visit: 'Besök sajten',
@@ -258,7 +259,8 @@ export const work: WorkContent = {
       href: 'https://hermanssonfast.se/',
       caseHref: '/referenser/hermansson/',
       did: ['Modernisering', 'Lokal SEO', 'CRO', 'CMS', 'Mobile first'],
-      image: { src: '/assets/img/referenser/hermansson.jpg', width: 1384, height: 3832 },
+      summary: 'Moderniserad sajt med två tydliga flöden, för bostadssökande och för hyresgäster. Lokal SEO för Örebro och Västerås, och ett CMS där förvaltningen ändrar allt själv.',
+      image: { src: '/assets/img/referenser/hermansson-hero.webp', width: 1568, height: 934 },
       orbit: [
         { kind: 'checklist', title: 'Uppdraget', items: ['Modernisering', 'Informationsarkitektur', 'Lokal SEO', 'CRO', 'CMS'] },
         {
@@ -278,6 +280,17 @@ export const work: WorkContent = {
       ],
     },
     {
+      id: 'keksab',
+      name: 'KEKSAB',
+      about: 'Högspänningstransformatorer i Sverige, Danmark och Norge',
+      host: 'keksab.se',
+      // Lägg till href: 'https://keksab.se/' när den nya sajten är lanserad, så visas länken "Besök sajten".
+      caseHref: '/referenser/keksab/',
+      summary: 'Ny sajt för specialister på krafttransformatorer: teknisk SEO på montage, provning och SFRA, lokal SEO från Skåne till Norden och ett förfrågningsformulär som ger rätt underlag direkt.',
+      did: ['Ny sajt', 'Teknisk SEO', 'Lokal SEO', 'CRO', 'Strukturerad data'],
+      image: { src: '/assets/img/referenser/keksab-hero.webp', width: 1568, height: 934 },
+    },
+    {
       id: 'voccleaning',
       name: 'Voccleaning Sweden AB',
       about: 'VOC- och luktrening för industrin',
@@ -285,7 +298,8 @@ export const work: WorkContent = {
       // Lägg till href: 'https://voccleaning.se/' när sajten är lanserad, så visas länken "Besök sajten".
       caseHref: '/referenser/voccleaning/',
       did: ['Design', 'Utveckling', 'CRO', 'SEO', 'AI-synlighet'],
-      image: { src: '/assets/img/referenser/voccleaning.webp', width: 800, height: 1850 },
+      summary: 'Ny sajt som förklarar VOC- och luktrening på några sekunder, rankar på industrins tekniska sökord och går att läsa för ChatGPT och Googles AI-översikter.',
+      image: { src: '/assets/img/referenser/voccleaning-hero.webp', width: 1568, height: 934 },
       orbit: [
         { kind: 'checklist', title: 'Uppdraget', items: ['Design', 'Utveckling', 'CRO', 'SEO', 'AI-synlighet'] },
         {
@@ -327,7 +341,8 @@ export const work: WorkContent = {
       frame: 'phone',
       caseHref: '/referenser/runda/',
       did: ['UX', 'UI-design', 'Prototyp', 'Automation'],
-      image: { src: '/assets/img/referenser/runda.webp', width: 780, height: 3370 },
+      summary: 'Appkoncept som ersätter papperslistor: dagens jobb, checklistor, kundens signatur på plats och rapporter och fakturaunderlag som skickas automatiskt.',
+      image: { src: '/assets/img/referenser/runda-phone.webp', width: 780, height: 1688 },
       orbit: [
         { kind: 'push', title: 'Notiser', app: 'Runda', items: ['Nytt jobb 13:00: Kontorshuset Norr', 'Lars Berg har signerat', 'Rapporten är skickad'] },
         { kind: 'checklist', title: 'Bergs Bageri', items: ['Golv i butiken', 'Disk och montrar', 'Bakrum och ugnar', 'Toaletter', 'Sopor ut'] },

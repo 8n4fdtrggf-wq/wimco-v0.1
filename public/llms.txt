@@ -30,6 +30,7 @@ Inte att förväxla med WIMCO Villas (villauthyrning i Karibien), WIMCO Corporat
 ## Referenser
 - [Referenser](https://wimco.se/#referenser): Sajter Wimco har byggt och egna koncept, som appen Runda.
 - [Systrarna Hermansson Fastighetsförvaltning AB](https://wimco.se/referenser/hermansson/): Modernisering av hermanssonfast.se, en sajt för hyresbostäder i Örebro och Västerås. Wimco gjorde ny informationsarkitektur, lokal SEO, konverteringsoptimering (CRO) och ett CMS där all text och alla objekt är redigerbara.
+- [Kulla El Kraft Service AB (KEKSAB)](https://wimco.se/referenser/keksab/): Ny sajt för ett företag som monterar, provar, kopplar om, reparerar och flyttar högspänningstransformatorer i Sverige, Danmark och Norge. Wimco gjorde informationsarkitektur, teknisk SEO på branschtermer (transformatorprovning, SFRA, lindningsresistans), lokal SEO för Skåne, strukturerad data (LocalBusiness) och CRO för förfrågningar.
 - [Voccleaning Sweden AB](https://wimco.se/referenser/voccleaning/): Ny hemsida åt ett företag inom VOC- och luktrening för industrin. Wimco gjorde design, utveckling, konverteringsoptimering (CRO), SEO och synlighet i AI-tjänster.
 - [Runda, appkoncept](https://wimco.se/referenser/runda/): Wimcos eget koncept, inte en kund. En app för serviceföretag med dagens jobb, checklistor, kundens signatur i telefonen och rapporter som skickas automatiskt. Interaktiv prototyp på sidan.
 
