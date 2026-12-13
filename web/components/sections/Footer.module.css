@@ -4,7 +4,7 @@
   color: var(--muted);
   font-size: 14.5px;
 }
-.inner { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.inner { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
 .brand { display: grid; gap: 12px; align-content: start; max-width: 34ch; }
 .brand p { margin: 0; }
 .logo { font: 750 22px/1 var(--f-display); letter-spacing: -0.04em; color: var(--ink); text-decoration: none; }

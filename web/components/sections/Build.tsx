@@ -19,7 +19,7 @@ export function Build({ content }: { content: BuildContent }) {
         <ul className={styles.list}>
           {content.items.map((item) => (
             <li key={item.name} className={styles.row} data-rise="">
-              <h3 className={styles.name}>{item.name}</h3>
+              <h3 className={styles.name}>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</h3>
               <p className={styles.what}>{item.what}</p>
               <ul className={styles.examples} aria-label={`Exempel på ${item.name.toLowerCase()}`}>
                 {item.examples.map((e) => (
@@ -38,6 +38,12 @@ export function Build({ content }: { content: BuildContent }) {
           {content.cta.label}
           <span aria-hidden="true">→</span>
         </a>
+        {content.all && (
+          <a className={styles.cta} href={content.all.href} data-rise="">
+            {content.all.label}
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
     </section>
   );

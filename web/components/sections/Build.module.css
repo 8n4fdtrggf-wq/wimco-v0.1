@@ -47,3 +47,8 @@
   .examples { grid-column: 1 / -1; }
   .time { grid-row: 1; grid-column: 2; }
 }
+.name a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 220ms var(--ease-out); }
+.name a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .name a:hover { background-size: 100% 2px; } }
+.cta + .cta { margin-left: 12px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) and (pointer: fine) { .cta + .cta:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); } }

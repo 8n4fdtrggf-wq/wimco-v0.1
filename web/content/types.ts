@@ -153,8 +153,10 @@ export interface BuildContent {
   title: string;
   lede: string;
   head: { name: string; what: string; time: string };
-  items: { service: ServiceKey; name: string; what: string; examples: string[]; time: string }[];
+  items: { service: ServiceKey; name: string; what: string; examples: string[]; time: string; href?: string }[];
   cta: LinkItem;
+  /** Link to the overview of every service and industry page. */
+  all?: LinkItem;
 }
 
 /** The company section: who Wimco is and how to reach it. */

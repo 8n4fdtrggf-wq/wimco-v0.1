@@ -3,8 +3,8 @@
 const GA_ID = 'G-B7VWYC02LZ';
 // Meta-pixel (Händelsehanteraren, "Wimco.se pixel"). Laddas bara efter samtycke, precis som GA.
 const META_PIXEL_ID = '1658983345773756';
-// v2: samtycket omfattar nu även Meta-pixeln, så alla tillfrågas igen.
-const CONSENT_KEY = 'wimco-consent-v2';
+// v3: samtycket omfattar nu även Google Ads-mätning (annonsklick kopplas till förfrågningar), så alla tillfrågas igen.
+const CONSENT_KEY = 'wimco-consent-v3';
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function safeStorage(fn, fallback = null) {
@@ -18,7 +18,11 @@ function loadAnalytics() {
   gaLoaded = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
-  window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  // Laddas bara efter "Godkänn". Samtycket gäller statistik och annonsmätning (Google Ads via GA4-länken
+  // och Meta), så att ett annonsklick kan kopplas till en analys eller förfrågan. Utan ad_storage
+  // kan Google Ads inte se vilka klick som ledde till något.
+  window.gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied', analytics_storage: 'granted' });
+  window.gtag('set', 'url_passthrough', true);
   window.gtag('js', new Date());
   window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement('script');
@@ -54,6 +58,7 @@ function loadMetaPixel() {
 // GA-händelser som också skickas till Meta, så annonserna kan optimeras mot dem.
 const META_EVENTS = {
   generate_lead: ['track', 'Lead'],
+  contact_click: ['track', 'Contact'],
   analysis_complete: ['trackCustom', 'AnalysisComplete', { tool: 'wimco_score' }],
   a11y_complete: ['trackCustom', 'AnalysisComplete', { tool: 'tillganglighet' }],
   kollen_complete: ['trackCustom', 'AnalysisComplete', { tool: 'e_handelskollen' }],
@@ -76,13 +81,20 @@ function initConsent() {
   if (state === 'granted') loadAnalytics();
   if (!box) return;
   if (!state) {
-    // Visa frågan först när besökaren börjat utforska – den ska inte skymma analysen.
+    // Frågan ska inte skymma analysen direkt, men måste hinna visas innan besökaren gör något:
+    // annars mäts varken analysen eller förfrågan (och Google Ads ser noll konverteringar).
+    let shown = false;
     const reveal = () => {
+      if (shown) return;
+      shown = true;
       box.hidden = false;
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('submit', reveal, true);
     };
-    const onScroll = () => { if (window.scrollY > window.innerHeight * 0.9) reveal(); };
+    const onScroll = () => { if (window.scrollY > window.innerHeight * 0.4) reveal(); };
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('submit', reveal, true);
+    setTimeout(reveal, 4000);
   }
   box.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-consent-choice]');
@@ -92,12 +104,12 @@ function initConsent() {
     box.hidden = true;
     if (choice === 'granted') loadAnalytics();
     else if (gaLoaded) {
-      window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' });
       window.fbq?.('consent', 'revoke');
       // Ta bort GA- och Meta-cookies för den här domänen
       for (const c of document.cookie.split(';')) {
         const name = c.split('=')[0].trim();
-        if (/^_ga|^_fbp$|^_fbc$/.test(name)) document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`;
+        if (/^_ga|^_gcl|^_fbp$|^_fbc$/.test(name)) document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`;
       }
     }
   });
@@ -256,6 +268,8 @@ function initShortcuts() {
     }
     const tr = e.target.closest('[data-track]');
     if (tr) track(tr.dataset.track, { label: tr.textContent.trim().slice(0, 60) });
+    const contact = e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (contact) track('contact_click', { method: contact.getAttribute('href').startsWith('tel:') ? 'phone' : 'email' });
   });
 }
 

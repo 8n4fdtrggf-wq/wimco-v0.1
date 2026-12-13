@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANDINGS, LANDING_GROUPS } from './landings.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
@@ -468,6 +469,7 @@ page({
       <li>För att förhindra missbruk räknar vi hur många analyser som görs från en viss IP-adress. IP-adressen sparas inte i klartext utan som en envägskodad nyckel, och räknarna försvinner automatiskt efter högst ett dygn.</li>
       <li>Adressen skickas till Google PageSpeed Insights för att mäta sidan. Om AI-bedömning är aktiverad skickas den analyserade sidans text och en skärmdump till vår AI-leverantör. Inga uppgifter om dig som besökare skickas med.</li>
       <li>Rapporter är privata och visas inte i sökmotorer om du inte själv väljer att göra dem offentliga.</li>
+      <li>Wimco får ett mejl om varje analys med den analyserade webbplatsens adress, resultatet och hur besöket kom till sajten (till exempel från en annons). Vi kan då höra av oss till företaget bakom webbplatsen med förslag på förbättringar. Rättslig grund är vårt berättigade intresse av att erbjuda våra tjänster. Vill du inte bli kontaktad räcker det att svara nej eller mejla <a href="mailto:hej@wimco.se">hej@wimco.se</a>.</li>
     </ul>
     <h2>När du kontaktar oss</h2>
     <p>När du skickar ett formulär sparar vi det du fyller i – till exempel namn, e-post, företag och meddelande – för att kunna svara och hantera din förfrågan. Rättslig grund är vårt berättigade intresse av att besvara förfrågningar, eller förberedelser inför ett avtal. Uppgifterna sparas i högst 24 månader om det inte uppstår ett kundförhållande.</p>
@@ -478,13 +480,14 @@ page({
     <p>Sajten fungerar utan cookies. Med ditt samtycke använder vi:</p>
     <ul>
       <li><strong>Google Analytics</strong> för att förstå hur sajten används, till exempel hur många som startar och slutför en analys.</li>
+      <li><strong>Google Ads-mätning</strong> via Google Analytics, för att se om ett klick på vår annons på Google leder till en analys, ett samtal eller en förfrågan. Google får då uppgifter om annonsklicket och besöket. Vi använder det inte för att visa anpassade annonser för dig. Se <a href="https://policies.google.com/privacy">Googles integritetspolicy</a>.</li>
       <li><strong>Meta-pixeln</strong> för att mäta och förbättra våra annonser på Facebook och Instagram, till exempel om ett besök från en annons leder till att någon gör en analys eller kontaktar oss. Meta får då uppgifter om besöket, din webbläsare och vilka sidor du besöker, och kan koppla dem till ett Meta-konto. Meta är självständigt personuppgiftsansvarig för sin egen behandling, se <a href="https://www.facebook.com/privacy/policy/">Metas integritetspolicy</a>.</li>
     </ul>
-    <p>Båda sätter cookies. Rättslig grund är ditt samtycke. Du kan ändra ditt val när som helst via <em>Cookieinställningar</em> i sidfoten.</p>
+    <p>Alla sätter cookies. Rättslig grund är ditt samtycke. Du kan ändra ditt val när som helst via <em>Cookieinställningar</em> i sidfoten.</p>
     <h2>Tjänster vi använder</h2>
     <ul>
       <li>Cloudflare – drift, säkerhet och lagring av rapporter.</li>
-      <li>Google – PageSpeed Insights för mätningar och, med samtycke, Google Analytics.</li>
+      <li>Google – PageSpeed Insights för mätningar och, med samtycke, Google Analytics och Google Ads-mätning.</li>
       <li>Meta – med samtycke, Meta-pixeln för att mäta annonser.</li>
       <li>E-posttjänst för att skicka bekräftelser, rapporter och påminnelser.</li>
       <li>AI-leverantör för valfri bedömning av analyserade sidor.</li>
@@ -504,14 +507,49 @@ const CASES = [
   {
     slug: '/referenser/hermansson/', file: 'referenser/hermansson/index.html', updated: '2026-12-13',
     client: 'Systrarna Hermansson Fastighetsförvaltning AB',
-    title: 'Systrarna Hermansson – ny webbplats för bostadssökande och hyresgäster',
-    h1: 'Systrarna Hermansson gör det enklare att söka och hyra bostad.',
-    description: 'En fullt redigerbar fastighetssajt med lokal SEO och tydliga vägar till lediga lägenheter, intresseanmälan och felanmälan.',
-    lead: 'Systrarna Hermansson förvaltar 324 lägenheter i Örebro och Västerås. Vi moderniserade webbplatsen kring två frågor: söker du bostad eller bor du redan här?',
-    body: `<dl class="case-facts"><div><dt>Kund</dt><dd>Systrarna Hermansson Fastighetsförvaltning AB</dd></div><div><dt>Vi gjorde</dt><dd>Webbdesign, informationsarkitektur, lokal SEO, CRO och CMS</dd></div></dl>
-<h2>Från ledigt objekt till intresseanmälan</h2><p>Entrén för bostadssökande samlar lediga lägenheter, fastigheter och intresseanmälan. Befintliga hyresgäster har egna genvägar till felanmälan, jour och Mitt Hem. Det är kärnan i CRO-arbetet: varje besökare får en tydlig väg till sitt ärende, även på mobil.</p>
-<h2>Lokal SEO och ett redigerbart CMS</h2><p>Sidtiteln kopplar hyreslägenheter till Örebro och Västerås. Beskrivande rubriker och internlänkar gör innehållet lätt att navigera. I det fullt redigerbara publiceringsverktyget kan förvaltningen själv uppdatera objekt och publicera nyheter på anslagstavlan.</p>
-<p><a href="https://hermanssonfast.se/">Besök hermanssonfast.se</a></p>`,
+    title: 'Systrarna Hermansson: modern fastighetssajt med lokal SEO, CRO och CMS',
+    h1: 'Systrarna Hermansson: en fastighetssajt för både bostadssökande och hyresgäster.',
+    description: 'Case: Wimco moderniserade hermanssonfast.se med ny informationsarkitektur, lokal SEO för Örebro och Västerås, CRO för intresse- och felanmälan och ett CMS där allt är redigerbart.',
+    lead: 'Systrarna Hermansson har förvaltat hyresbostäder i Örebro och Västerås sedan 1984. Vi moderniserade webbplatsen från grunden kring två frågor: söker du bostad, eller bor du redan här?',
+    body: `<dl class="case-facts">
+<div><dt>Kund</dt><dd>Systrarna Hermansson Fastighetsförvaltning AB</dd></div>
+<div><dt>Bransch</dt><dd>Fastighetsförvaltning, hyresbostäder i Örebro och Västerås</dd></div>
+<div><dt>Vi gjorde</dt><dd>Modernisering, informationsarkitektur, lokal SEO, CRO, CMS</dd></div>
+</dl>
+<h2>Uppdraget</h2>
+<p>En fastighetssajt har två helt olika målgrupper. Bostadssökande vill se lediga lägenheter och anmäla intresse. Hyresgäster vill felanmäla, hitta jouren eller logga in på Mitt Hem. Målet var en modern sajt där båda hittar rätt på några sekunder, som syns när någon söker hyreslägenhet lokalt och som förvaltningen kan uppdatera själv.</p>
+<h2>Modernisering och informationsarkitektur</h2>
+<ul>
+<li><strong>Två tydliga ingångar.</strong> Navigationen delar sajten i <em>Sök bostad</em> (lediga lägenheter, intresseanmälan, förråd, fastigheter) och <em>Bor hos oss</em> (felanmälan, jour, frågor och svar, anslagstavla, Mitt Hem).</li>
+<li><strong>Semantisk HTML5.</strong> Landmärken, en logisk rubrikhierarki och ankarlänkar till varje avsnitt, så att både människor, skärmläsare och sökmotorer förstår strukturen.</li>
+<li><strong>Mobile first och responsiv layout.</strong> Samma innehåll fungerar på telefon och dator, med stöd för skärmar med notch (<code>viewport-fit=cover</code>).</li>
+<li><strong>Lätt och snabb front-end.</strong> Logotyper i SVG, inga tunga sidbyggare och få externa resurser, byggt för låg sidvikt och bra Core Web Vitals (LCP, INP, CLS).</li>
+<li><strong>Tillgänglighet enligt WCAG.</strong> Hoppa-till-innehåll-länk, tangentbordsnavigering och tydliga kontraster.</li>
+</ul>
+<h2>Konvertering (CRO)</h2>
+<ul>
+<li><strong>Korta konverteringsvägar.</strong> Intresseanmälan för lägenhet och förråd ligger ett klick från startsidan, och felanmälan har en egen genväg för hyresgäster.</li>
+<li><strong>Rätt CTA för rätt besökare.</strong> Bostadssökande möts av lediga objekt, hyresgäster av felanmälan och inloggning till Mitt Hem. Ingen behöver leta i fel flöde.</li>
+<li><strong>Kontakt där behovet uppstår.</strong> Telefontider, e-post och separata journummer för Örebro och Västerås syns tydligt, vilket minskar onödiga samtal och felriktade ärenden.</li>
+<li><strong>Frågor och svar</strong> som besvarar de vanligaste frågorna innan de blir ett mejl.</li>
+</ul>
+<h2>Lokal SEO</h2>
+<ul>
+<li><strong>Lokala sökord.</strong> Titlar, metabeskrivningar och rubriker kopplar hyreslägenheter, intresseanmälan och felanmälan till Örebro och Västerås, alltså så som bostadssökande faktiskt söker.</li>
+<li><strong>Teknisk on-page-SEO.</strong> HTTPS, en kanonisk struktur, beskrivande internlänkar och crawlbart innehåll utan JavaScript-beroende.</li>
+<li><strong>Delningsbar.</strong> Open Graph- och Twitter Card-metadata med egen bild, så att länkar ser rätt ut när de delas.</li>
+</ul>
+<h2>Fullt redigerbar med CMS</h2>
+<p>Sajten har ett eget publiceringsverktyg (CMS) där förvaltningen själv kan redigera allt innehåll: lägga upp och ta bort lediga objekt, uppdatera fastigheter, skriva nyheter på anslagstavlan och ändra texter, utan att behöva en utvecklare. Det gör att sajten håller sig aktuell, vilket både besökare och Google belönar.</p>
+<h2>Resultatet</h2>
+<p>En modern, snabb och lättskött fastighetssajt med separata flöden för uthyrning och förvaltning, byggd för att synas lokalt och för att få fler att anmäla intresse direkt på sajten.</p>
+<p><a href="https://hermanssonfast.se/">Besök hermanssonfast.se</a></p>
+<aside class="callout">
+  <h2 class="h-md">Förvaltar ni fastigheter?</h2>
+  <p>Vi bygger fastighetssajter med lediga objekt, intresse- och felanmälan och ett CMS ni sköter själva. Första samtalet är gratis och tar 20 minuter.</p>
+  <p><a class="btn btn-signal" href="/#projekt">Berätta om ditt projekt</a></p>
+  <p><a class="link-arrow" href="/#analys">Analysera er nuvarande sajt gratis</a></p>
+</aside>`,
   },
   {
     slug: '/referenser/voccleaning/', file: 'referenser/voccleaning/index.html', updated: '2026-11-21',
@@ -662,6 +700,107 @@ ${c.body}
   });
 }
 
+/* ---------------- Tjänste- och branschsidor (tools/landings.mjs) ---------------- */
+const landingBySlug = Object.fromEntries(LANDINGS.map((l) => [l.slug, l]));
+const caseTitles = Object.fromEntries(CASES.map((c) => [c.slug, c.client]));
+const linkTitle = (href) => landingBySlug[href]?.nav || caseTitles[href] || href;
+for (const l of LANDINGS) {
+  const canonical = `${SITE}${l.slug}`;
+  const group = LANDING_GROUPS[l.group];
+  page({
+    file: `${l.slug.replace(/^\//, '')}index.html`, title: `${l.title} | Wimco`, description: l.description, canonical,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service', '@id': `${canonical}#service`, name: l.service, serviceType: l.service, description: l.description,
+          provider: ORG, areaServed: { '@type': 'Country', name: 'Sverige' }, url: canonical, inLanguage: 'sv-SE',
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: l.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Wimco', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: group.title, item: `${SITE}/tjanster/` },
+            { '@type': 'ListItem', position: 3, name: l.nav, item: canonical },
+          ],
+        },
+      ],
+    },
+    body: `<div class="wrap">
+  <header class="page-head">
+    <p class="crumbs"><a href="/">Wimco</a> <span aria-hidden="true">/</span> <a href="/tjanster/">${group.title}</a></p>
+    <h1 class="display">${l.h1}</h1>
+    <p class="lead">${l.lead}</p>
+    <p class="sr-actions"><a class="btn btn-signal" href="/#projekt" data-track="cta_project_landing">Boka ett gratis samtal</a> <a class="btn btn-line" href="/#analys" data-track="cta_analysis_landing">Analysera din sajt gratis</a></p>
+  </header>
+  <div class="guide-layout">
+    <article class="prose">
+${l.body}
+<h2>Vanliga frågor</h2>
+${l.faq.map((f) => `<h3>${f.q}</h3>\n<p>${f.a}</p>`).join('\n')}
+${l.related?.length ? `<h2>Läs också</h2>\n<ul>\n${l.related.map((h) => `<li><a href="${h}">${linkTitle(h)}</a></li>`).join('\n')}\n</ul>` : ''}
+<aside class="callout">
+  <h2 class="h-md">Ska vi ta ett samtal?</h2>
+  <p>Första samtalet är gratis och tar 20 minuter. Ring <a href="tel:+46700945480">070-094 54 80</a>, mejla <a href="mailto:hej@wimco.se">hej@wimco.se</a> eller berätta om projektet i formuläret.</p>
+  <p><a class="btn btn-signal" href="/#projekt">Berätta om ditt projekt</a></p>
+</aside>
+    </article>
+    ${aside(l.badge, l.line, 'Wimco är en digitalbyrå i Stockholm som bygger hemsidor, sköter SEO och annonsering och automatiserar det som tar tid. Vi jobbar med företag i hela Sverige.', 'Berätta om ditt projekt', '/#projekt')}
+  </div>
+</div>`,
+  });
+}
+
+page({
+  file: 'tjanster/index.html', title: 'Tjänster: hemsidor, SEO, Google Ads, CRO och automation | Wimco',
+  description: 'Wimcos tjänster: hemsida för företag, redesign, SEO, Google Ads, konverteringsoptimering, AI-synlighet, webbutveckling och automation. Plus lösningar för fastighetsbolag, industri och serviceföretag.',
+  canonical: `${SITE}/tjanster/`,
+  jsonLd: {
+    '@context': 'https://schema.org', '@type': 'ItemList', name: 'Wimcos tjänster',
+    itemListElement: LANDINGS.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}${l.slug}`, name: l.nav })),
+  },
+  body: `<div class="wrap">
+  <header class="page-head">
+    <p class="crumbs"><a href="/">Wimco</a></p>
+    <h1 class="display">${LANDING_GROUPS.tjanster.h1}</h1>
+    <p class="lead">${LANDING_GROUPS.tjanster.lead}</p>
+  </header>
+  <ul class="guide-list">
+${LANDINGS.filter((l) => l.group === 'tjanster').map((l) => `    <li><a href="${l.slug}"><span class="badge badge-${l.badge}" aria-hidden="true">${l.line}</span><h2>${l.nav}</h2><p>${l.description}</p></a></li>`).join('\n')}
+  </ul>
+  <header class="page-head">
+    <h2 class="display">${LANDING_GROUPS.branscher.h1}</h2>
+    <p class="lead">${LANDING_GROUPS.branscher.lead}</p>
+  </header>
+  <ul class="guide-list">
+${LANDINGS.filter((l) => l.group === 'branscher').map((l) => `    <li><a href="${l.slug}"><span class="badge badge-${l.badge}" aria-hidden="true">${l.line}</span><h2>${l.nav}</h2><p>${l.description}</p></a></li>`).join('\n')}
+  </ul>
+</div>`,
+});
+
+/* ---------------- Admin: alla som kört Wimco Score ---------------- */
+page({
+  file: 'admin/analyser/index.html', title: 'Analyser | Wimco admin', robots: 'noindex, nofollow',
+  description: 'Intern lista över analyser.', canonical: null,
+  styles: ['/assets/css/admin.css'], scripts: ['/assets/js/admin.js'],
+  body: `<div class="wrap" data-admin>
+  <header class="page-head">
+    <h1 class="display">Analyser</h1>
+    <p class="lead">Alla som kört Wimco Score, nyast först. Varje analys mejlas också till hej@wimco.se.</p>
+  </header>
+  <form class="admin-login" data-admin-login hidden>
+    <label>Nyckel (CRON_SECRET)<br><input type="password" name="key" autocomplete="current-password" required></label>
+    <button class="btn btn-ink" type="submit">Visa</button>
+  </form>
+  <p><span data-admin-status aria-live="polite"></span> <button class="linklike" type="button" data-admin-reload>Uppdatera</button></p>
+  <div class="admin-scroll" data-admin-out></div>
+</div>`,
+});
+
 /* ---------------- Rapportskal (/r/:id serveras av funktionen med rätt metadata) ---------------- */
 page({
   file: 'rapport/index.html', title: 'Rapport | Wimco Score', slots: true, robots: 'noindex, nofollow',
@@ -695,11 +834,12 @@ const urls = [
   ['/', '1.0'], ['/e-handelskollen/', '0.9'], ['/tillganglighet/', '0.9'], ['/wimco-score/', '0.8'], ['/guider/', '0.7'],
   ...GUIDES.map((g) => [g.slug, '0.6']), ['/blogg/hur-mycket-kostar-en-hemsida', '0.6'],
   ...CASES.map((c) => [c.slug, '0.7']),
+  ['/tjanster/', '0.9'], ...LANDINGS.map((l) => [l.slug, '0.8']),
   ['/integritet/', '0.2'],
 ];
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${(CASES.find((c) => c.slug === u) ?? GUIDES.find((g) => g.slug === u))?.updated ?? (u.includes('kostar') ? '2026-09-29' : u === '/tillganglighet/' ? '2026-10-23' : u === '/e-handelskollen/' ? '2026-10-24' : TODAY)}</lastmod><priority>${p}</priority></url>`).join('\n')}
+${urls.map(([u, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${(CASES.find((c) => c.slug === u) ?? GUIDES.find((g) => g.slug === u))?.updated ?? (u === '/tjanster/' || landingBySlug[u] ? '2026-12-13' : u.includes('kostar') ? '2026-09-29' : u === '/tillganglighet/' ? '2026-10-23' : u === '/e-handelskollen/' ? '2026-10-24' : TODAY)}</lastmod><priority>${p}</priority></url>`).join('\n')}
 </urlset>
 `);
 console.log('Sidor genererade.');

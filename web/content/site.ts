@@ -182,6 +182,7 @@ export const build: BuildContent = {
     {
       service: 'hemsidor',
       name: 'Hemsidor',
+      href: '/tjanster/hemsida-for-foretag/',
       what: 'Strategi, design och text som får rätt besökare att höra av sig. Med ett redigeringsverktyg så att du kan ändra själv.',
       examples: ['Ny sajt', 'Omdesign', 'Redigeringsverktyg ingår'],
       time: 'Oftast 3–6 veckor',
@@ -189,6 +190,7 @@ export const build: BuildContent = {
     {
       service: 'webbutveckling',
       name: 'Webbutveckling',
+      href: '/tjanster/webbutveckling/',
       what: 'Det ett färdigt tema inte klarar, kopplat till systemen du redan har.',
       examples: ['Kundportaler', 'Interna verktyg', 'Integrationer och API:er'],
       time: 'Efter omfattning',
@@ -196,6 +198,7 @@ export const build: BuildContent = {
     {
       service: 'automation',
       name: 'AI och automation',
+      href: '/tjanster/automation/',
       what: 'System som pratar med varandra, så att jobbet blir gjort medan du gör ditt.',
       examples: ['Leadhantering', 'Rapporter', 'AI-assistenter'],
       time: 'Ofta några dagar',
@@ -203,6 +206,7 @@ export const build: BuildContent = {
     {
       service: 'optimering',
       name: 'Optimering',
+      href: '/tjanster/konverteringsoptimering/',
       what: 'Vässa det du redan har. Laddtid, tydlighet och kontaktvägar avgör om besökaren stannar.',
       examples: ['Core Web Vitals', 'Konvertering', 'Tillgänglighet'],
       time: 'Ofta en vecka',
@@ -210,6 +214,7 @@ export const build: BuildContent = {
     {
       service: 'optimering',
       name: 'SEO',
+      href: '/tjanster/seo/',
       what: 'Syns när kunderna söker. Vi rättar tekniken, väljer sökorden som ger förfrågningar och skriver sidorna som svarar på dem.',
       examples: ['Sökordsanalys', 'Teknisk SEO', 'Lokal synlighet'],
       time: 'Löpande',
@@ -217,12 +222,14 @@ export const build: BuildContent = {
     {
       service: 'optimering',
       name: 'Betald marknadsföring',
+      href: '/tjanster/google-ads/',
       what: 'Annonser som når rätt personer i Google och sociala medier. Vi mäter vad varje förfrågan kostar, så att budgeten går dit den gör mest nytta.',
       examples: ['Google Ads', 'Meta-annonser', 'Mätning och rapport'],
       time: 'Månadsvis',
     },
   ],
   cta: { label: 'Berätta om ditt projekt', href: '#projekt' },
+  all: { label: 'Alla tjänster och branscher', href: '/tjanster/' },
 };
 
 /**
@@ -250,13 +257,24 @@ export const work: WorkContent = {
       host: 'hermanssonfast.se',
       href: 'https://hermanssonfast.se/',
       caseHref: '/referenser/hermansson/',
-      did: ['Modernisering', 'Lokal SEO', 'CRO', 'CMS'],
+      did: ['Modernisering', 'Lokal SEO', 'CRO', 'CMS', 'Mobile first'],
       image: { src: '/assets/img/referenser/hermansson.jpg', width: 1384, height: 3832 },
       orbit: [
-        { kind: 'checklist', title: 'Uppdraget', items: ['Informationsarkitektur', 'Lokal SEO', 'CRO', 'Redigering'] },
-        { kind: 'tabs', title: 'Två besöksflöden', tabs: [{ label: 'Sök bostad', text: 'Lediga lägenheter och intresseanmälan.' }, { label: 'Hyr bostad', text: 'Felanmälan, jour och Mitt Hem.' }] },
-        { kind: 'device', title: 'Responsiv design', options: ['Dator', 'Mobil'] },
-        { kind: 'checklist', title: 'Redigerbart innehåll', items: ['Fastigheter', 'Lediga objekt', 'Anslagstavla'] },
+        { kind: 'checklist', title: 'Uppdraget', items: ['Modernisering', 'Informationsarkitektur', 'Lokal SEO', 'CRO', 'CMS'] },
+        {
+          kind: 'search',
+          title: 'Lokal SEO',
+          query: 'hyreslägenhet örebro',
+          resultTitle: 'Hyreslägenheter i Örebro och Västerås',
+          resultUrl: 'hermanssonfast.se',
+          resultText: 'Lediga hyreslägenheter, intresseanmälan och felanmälan i Örebro och Västerås.',
+        },
+        { kind: 'tabs', title: 'Två besöksflöden', tabs: [{ label: 'Sök bostad', text: 'Lediga lägenheter, förråd och intresseanmälan.' }, { label: 'Bor hos oss', text: 'Felanmälan, jour, frågor och svar och Mitt Hem.' }] },
+        { kind: 'form', title: 'Intresseanmälan', fields: ['Namn', 'E-post', 'Önskat område'], submit: 'Skicka', toast: 'Tack! Du står nu i kön.' },
+        { kind: 'switches', title: 'Teknisk SEO', items: ['Semantisk HTML', 'Metadata', 'Open Graph'] },
+        { kind: 'device', title: 'Mobile first', options: ['Dator', 'Mobil'] },
+        { kind: 'checklist', title: 'Redigerbart i CMS', items: ['Lediga objekt', 'Fastigheter', 'Anslagstavla', 'Alla texter'] },
+        { kind: 'load', title: 'Snabb och lätt', label: 'Startsidan på mobilnät', done: 'Klar' },
       ],
     },
     {
@@ -511,6 +529,18 @@ export const footer: FooterContent = {
       ],
     },
     {
+      title: 'Tjänster',
+      links: [
+        { label: 'Hemsida för företag', href: '/tjanster/hemsida-for-foretag/' },
+        { label: 'Göra om hemsida', href: '/tjanster/gora-om-hemsida/' },
+        { label: 'SEO', href: '/tjanster/seo/' },
+        { label: 'Google Ads', href: '/tjanster/google-ads/' },
+        { label: 'Konverteringsoptimering', href: '/tjanster/konverteringsoptimering/' },
+        { label: 'AI-synlighet', href: '/tjanster/ai-synlighet/' },
+        { label: 'Alla tjänster och branscher', href: '/tjanster/' },
+      ],
+    },
+    {
       title: 'Läs mer',
       links: [
         { label: 'E-handelskollen', href: '/e-handelskollen/' },
@@ -529,7 +559,7 @@ export const footer: FooterContent = {
 };
 
 export const consent: ConsentContent = {
-  text: 'Vi vill använda Google Analytics för att se hur sajten används och Meta-pixeln för att mäta våra annonser på Facebook och Instagram. Det sätter cookies och körs bara om du godkänner.',
+  text: 'Vi vill använda Google Analytics för att se hur sajten används, och mäta våra annonser på Google, Facebook och Instagram. Det sätter cookies och körs bara om du godkänner.',
   link: { label: 'Läs mer om cookies', href: '/integritet/' },
   deny: 'Nej tack',
   allow: 'Godkänn',

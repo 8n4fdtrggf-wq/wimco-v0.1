@@ -9,11 +9,27 @@ Inte att förväxla med WIMCO Villas (villauthyrning i Karibien), WIMCO Corporat
 - [Tillgänglighet för e-handel](https://wimco.se/tillganglighet/): Gratis test av startsida, produktsida och sök enligt tillgänglighetslagen (2023:254). Granskning 12 900 kr, granskning och åtgärd från 34 900 kr, bevakning 1 490 kr/mån (exkl. moms).
 - [E-handelskollen](https://wimco.se/e-handelskollen/): Gratis kontroll av tillgänglighet, ångerknapp, rabattpriser, miljöpåståenden och spårning, med fast pris på varje åtgärd. Kontrollen flaggar risker och är inte juridisk rådgivning.
 
+## Tjänstesidor
+- [Hemsida för företag](https://wimco.se/tjanster/hemsida-for-foretag/): Wimco bygger hemsidor för små och medelstora företag: strategi, design, text, SEO och ett redigeringsverktyg så att du kan ändra själv. Oftast klar på 3–6 veckor.
+- [Göra om hemsida](https://wimco.se/tjanster/gora-om-hemsida/): Gammal, långsam eller svår att uppdatera? Wimco moderniserar hemsidor: ny design, snabbare kod, bättre SEO och CRO, och ett CMS du kan sköta själv. Behåll era placeringar i Google.
+- [SEO och sökmotoroptimering](https://wimco.se/tjanster/seo/): Wimco gör sökmotoroptimering för företag: teknisk SEO, sökordsanalys, lokal SEO, innehåll och Google Business Profile. Vi mäter förfrågningar, inte bara placeringar.
+- [Google Ads och annonsering](https://wimco.se/tjanster/google-ads/): Wimco sätter upp och sköter Google Ads och Meta-annonser för företag: sökord, annonser, landningssidor och konverteringsspårning, så att du ser vad varje förfrågan kostar.
+- [Konverteringsoptimering (CRO)](https://wimco.se/tjanster/konverteringsoptimering/): Konverteringsoptimering (CRO) från Wimco: tydligare budskap, kortare formulär, snabbare sidor och mätning av varje förfrågan. Fler kunder utan mer annonsbudget.
+- [AI-synlighet (ChatGPT och AI-sök)](https://wimco.se/tjanster/ai-synlighet/): Allt fler frågar ChatGPT, Perplexity och Googles AI-översikter innan de googlar. Wimco optimerar er sajt för AI-sök (GEO): raka svar, strukturerad data och llms.txt.
+- [Webbutveckling och webbappar](https://wimco.se/tjanster/webbutveckling/): Wimco bygger webbapplikationer, kundportaler, interna verktyg och integrationer via API, kopplade till systemen ni redan har. Från prototyp till drift.
+- [AI och automation](https://wimco.se/tjanster/automation/): Wimco automatiserar manuellt arbete i småföretag: leadhantering, offerter, rapporter, fakturaunderlag och AI-assistenter, kopplat till verktygen ni redan har.
+
+## Branscher
+- [Fastighetsbolag och hyresvärdar](https://wimco.se/branscher/fastighetsbolag/): Wimco bygger hemsidor för fastighetsbolag: lediga lägenheter, intresseanmälan, felanmälan, jour och anslagstavla, med lokal SEO och ett CMS ni sköter själva.
+- [Industri och B2B](https://wimco.se/branscher/industri/): Wimco bygger hemsidor för industri- och B2B-företag: tekniskt innehåll som inköpare förstår, SEO på branschtermer, AI-synlighet och förfrågningsformulär som fungerar.
+- [Hantverkare och serviceföretag](https://wimco.se/branscher/hantverkare-och-serviceforetag/): Wimco bygger hemsidor för hantverkare, byggfirmor, städfirmor och andra serviceföretag: lokal SEO, offertformulär, RUT/ROT-information och automation av jobb och rapporter.
+
 ## Erbjudande just nu
 - Vinterkampanj till och med 31 januari 2027: ny hemsida där grundläggande SEO och AI-synlighet ingår utan extra kostnad (sidtitlar, beskrivningar, rubriker, sitemap, inskickning till Google, strukturerad data och llms.txt så att AI-tjänster som ChatGPT och Gemini kan hänvisa till sajten). [Boka ett samtal](https://wimco.se/#projekt).
 
 ## Referenser
 - [Referenser](https://wimco.se/#referenser): Sajter Wimco har byggt och egna koncept, som appen Runda.
+- [Systrarna Hermansson Fastighetsförvaltning AB](https://wimco.se/referenser/hermansson/): Modernisering av hermanssonfast.se, en sajt för hyresbostäder i Örebro och Västerås. Wimco gjorde ny informationsarkitektur, lokal SEO, konverteringsoptimering (CRO) och ett CMS där all text och alla objekt är redigerbara.
 - [Voccleaning Sweden AB](https://wimco.se/referenser/voccleaning/): Ny hemsida åt ett företag inom VOC- och luktrening för industrin. Wimco gjorde design, utveckling, konverteringsoptimering (CRO), SEO och synlighet i AI-tjänster.
 - [Runda, appkoncept](https://wimco.se/referenser/runda/): Wimcos eget koncept, inte en kund. En app för serviceföretag med dagens jobb, checklistor, kundens signatur i telefonen och rapporter som skickas automatiskt. Interaktiv prototyp på sidan.
 
