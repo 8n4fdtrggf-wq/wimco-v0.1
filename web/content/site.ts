@@ -244,6 +244,22 @@ export const work: WorkContent = {
   },
   items: [
     {
+      id: 'hermansson',
+      name: 'Systrarna Hermansson',
+      about: 'Fastighetsförvaltning i Örebro och Västerås',
+      host: 'hermanssonfast.se',
+      href: 'https://hermanssonfast.se/',
+      caseHref: '/referenser/hermansson/',
+      did: ['Modernisering', 'Lokal SEO', 'CRO', 'CMS'],
+      image: { src: '/assets/img/referenser/hermansson.jpg', width: 1384, height: 3832 },
+      orbit: [
+        { kind: 'checklist', title: 'Uppdraget', items: ['Informationsarkitektur', 'Lokal SEO', 'CRO', 'Redigering'] },
+        { kind: 'tabs', title: 'Två besöksflöden', tabs: [{ label: 'Sök bostad', text: 'Lediga lägenheter och intresseanmälan.' }, { label: 'Hyr bostad', text: 'Felanmälan, jour och Mitt Hem.' }] },
+        { kind: 'device', title: 'Responsiv design', options: ['Dator', 'Mobil'] },
+        { kind: 'checklist', title: 'Redigerbart innehåll', items: ['Fastigheter', 'Lediga objekt', 'Anslagstavla'] },
+      ],
+    },
+    {
       id: 'voccleaning',
       name: 'Voccleaning Sweden AB',
       about: 'VOC- och luktrening för industrin',
