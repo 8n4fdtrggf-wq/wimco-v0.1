@@ -106,14 +106,16 @@ export interface WorkItem {
   href?: string;
   /** A case page on wimco.se, e.g. "/referenser/voccleaning/". Shown as "Läs caset". */
   caseHref?: string;
+  /** One or two sentences on the case, shown on the card. */
+  summary?: string;
   /** What Wimco did. */
   did: string[];
-  /** A tall screenshot in public/assets/img/referenser/: 16:10 or longer for a site, 390:844 or longer for an app. */
+  /** Screenshot in public/assets/img/referenser/: a desktop view (about 1568×934) for a site, 390:844 for an app. */
   image: { src: string; width: number; height: number };
   /** What the screenshot sits in: a browser window (default, shows `host`) or a phone (for apps). */
   frame?: 'browser' | 'phone';
-  /** The small live cards around the screenshot. Four show at a time; up to eight rotate in on each shuffle. */
-  orbit: OrbitCard[];
+  /** Small live cards from the old orbit layout (components/work/CaseOrbit.tsx). Not shown in the stack. */
+  orbit?: OrbitCard[];
 }
 
 /**

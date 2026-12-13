@@ -7,6 +7,7 @@ const CASE = {
   hermansson: { href: '/referenser/hermansson/', name: 'Systrarna Hermansson', what: 'fastighetssajt med lokal SEO, CRO och CMS' },
   voccleaning: { href: '/referenser/voccleaning/', name: 'Voccleaning', what: 'industrisajt byggd för förfrågningar, Google och AI-sök' },
   runda: { href: '/referenser/runda/', name: 'Runda', what: 'appkoncept för serviceföretag' },
+  keksab: { href: '/referenser/keksab/', name: 'KEKSAB', what: 'sajt för krafttransformatorer med teknisk och lokal SEO' },
 };
 
 const caseBox = (ids) => `<h2>Det vi har byggt</h2>
@@ -41,7 +42,7 @@ export const LANDINGS = [
 <li><strong>Lansering och uppföljning.</strong> Vi kontrollerar indexering, mätning och laddtid efter lansering.</li>
 </ol>
 <p>En ny hemsida tar oftast 3–6 veckor. Vill du veta vad det brukar kosta, läs <a href="/guider/vad-kostar-en-hemsida-2027/">Vad kostar en hemsida 2027?</a></p>
-${caseBox(['hermansson', 'voccleaning'])}`,
+${caseBox(['hermansson', 'keksab', 'voccleaning'])}`,
     faq: [
       { q: 'Kan jag ändra på hemsidan själv?', a: 'Ja. Alla hemsidor vi bygger har ett redigeringsverktyg där du ändrar texter, bilder och sidor utan att kunna kod.' },
       { q: 'Hur lång tid tar det att få en ny hemsida?', a: 'Oftast 3–6 veckor från start till lansering, beroende på hur många sidor och funktioner som behövs.' },
@@ -103,7 +104,7 @@ ${caseBox(['hermansson'])}`,
 <h2>Hur vi mäter</h2>
 <p>Placeringar är ett medel. Vi följer upp antal förfrågningar och samtal från organisk trafik, placeringar för de viktigaste sökorden och hur många som hittar er via AI-tjänster.</p>
 <p>Vill du börja själv? Läs <a href="/guider/seo-grund/">SEO-grunden</a>, eller se var din sajt står med en <a href="/#analys">gratis analys</a>.</p>
-${caseBox(['voccleaning', 'hermansson'])}`,
+${caseBox(['voccleaning', 'keksab', 'hermansson'])}`,
     faq: [
       { q: 'Hur lång tid tar SEO?', a: 'Tekniska fel kan ge effekt inom några veckor. Att bygga placeringar på konkurrensutsatta sökord tar oftast flera månader. Nischade sökord går ofta fortare.' },
       { q: 'Vad är lokal SEO?', a: 'Att synas när någon söker efter en tjänst i en viss stad eller i närheten, till exempel i Google Maps. Det bygger på Google Business Profile, lokala sidor och konsekventa företagsuppgifter.' },
@@ -291,11 +292,12 @@ ${caseBox(['runda'])}`,
 <li><strong>Snabb även ute i en anläggning.</strong> Lätta sidor som laddar på mobilnät.</li>
 </ul>
 <h2>Referens</h2>
+<p><a href="/referenser/keksab/">KEKSAB</a> monterar, provar och reparerar högspänningstransformatorer i Sverige, Danmark och Norge. Vi byggde en sajt med teknisk SEO på branschens termer, lokal SEO och ett formulär som ger rätt underlag.</p>
 <p><a href="/referenser/voccleaning/">Voccleaning</a> renar VOC och lukt ur processluft. Vi byggde en sajt för förfrågningar, Google och AI-sök.</p>`,
     faq: [
       { q: 'Kan ni skriva tekniskt innehåll?', a: 'Ja, tillsammans med er. Ni står för sakkunskapen, vi för struktur, sökord och att det blir begripligt för inköpare.' },
     ],
-    related: ['/tjanster/seo/', '/tjanster/ai-synlighet/', '/referenser/voccleaning/'],
+    related: ['/tjanster/seo/', '/tjanster/ai-synlighet/', '/referenser/keksab/', '/referenser/voccleaning/'],
   },
   {
     slug: '/branscher/hantverkare-och-serviceforetag/', group: 'branscher', badge: 'h', line: 'H',

@@ -114,7 +114,7 @@ export function CaseOrbit({ items, active, screenLabel, orbitLabel, readCase }: 
       });
       return () => mm.revert();
     },
-    { scope: stage, dependencies: [item.orbit.length], revertOnUpdate: true },
+    { scope: stage, dependencies: [(item.orbit ?? []).length], revertOnUpdate: true },
   );
 
   // The page inside the screenshot scrolls slowly down and back while the stage is live.
@@ -199,7 +199,7 @@ export function CaseOrbit({ items, active, screenLabel, orbitLabel, readCase }: 
       <div className={styles.glow} aria-hidden="true" />
       <div className={styles.rig} data-rig="">
         <ul className={styles.cards} aria-label={format(orbitLabel, { name: item.name })}>
-          {item.orbit.map((card, i) => (
+          {(item.orbit ?? []).map((card, i) => (
             <li key={i} className={styles.slot} data-slot={(i + offset) % SLOTS}>
               <div className={styles.bob} data-bob="">
                 <div className={styles.layer} data-card="">

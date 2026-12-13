@@ -552,6 +552,58 @@ const CASES = [
 </aside>`,
   },
   {
+    slug: '/referenser/keksab/', file: 'referenser/keksab/index.html', updated: '2026-12-13',
+    client: 'Kulla El Kraft Service AB (KEKSAB)',
+    title: 'KEKSAB: ny sajt för krafttransformatorer med teknisk och lokal SEO',
+    h1: 'KEKSAB: en sajt för specialister på krafttransformatorer.',
+    description: 'Case: Wimco byggde en ny sajt åt KEKSAB, som monterar, provar och reparerar högspänningstransformatorer. Teknisk SEO, lokal SEO för Skåne och Norden, strukturerad data och CRO för förfrågningar.',
+    lead: 'KEKSAB monterar, provar, kopplar om, reparerar och flyttar högspänningstransformatorer åt elkraftbolag i Sverige, Danmark och Norge. Vi byggde en ny sajt som talar elkraftbranschens språk och gör det enkelt att skicka en förfrågan med rätt underlag.',
+    body: `<dl class="case-facts">
+<div><dt>Kund</dt><dd>Kulla El Kraft Service AB (KEKSAB), Jonstorp</dd></div>
+<div><dt>Bransch</dt><dd>Elkraft: montage, provning och reparation av krafttransformatorer</dd></div>
+<div><dt>Vi gjorde</dt><dd>Ny sajt, teknisk SEO, lokal SEO, CRO, strukturerad data</dd></div>
+</dl>
+<h2>Uppdraget</h2>
+<p>KEKSAB:s kunder är driftchefer, projektledare och inköpare på elkraftbolag. De söker på tekniska termer, jämför leverantörer noga och vill snabbt se att företaget kan just deras typ av transformator. Målet var en sajt som visar specialistkunskapen direkt, syns på de sökningar som faktiskt görs i branschen och gör nästa steg enkelt: ring eller skicka en förfrågan.</p>
+<h2>Informationsarkitektur och innehåll</h2>
+<ul>
+<li><strong>En tjänst, en tydlig sektion.</strong> Montage, provning, omkoppling, reparation och flytt har var sin rubrik med vad som ingår, så att besökaren hittar sitt ärende på några sekunder.</li>
+<li><strong>Teknisk tydlighet.</strong> En tabell förklarar mätningarna: funktionsprovning, lindningsresistans, DC-isolationsresistans, magnetiseringsmätning, SFRA och oljeprovning, och vad varje prov visar.</li>
+<li><strong>Arbetsprocess i fyra steg.</strong> Från teknisk genomgång till kontroll och överlämning, så att köparen vet vad som händer innan de hör av sig.</li>
+<li><strong>Interaktiv karta</strong> över verksamhetsområdet i Sverige, Danmark och Norge, med utgångspunkt i Jonstorp på Kullahalvön.</li>
+<li><strong>Teamet med namn och roller</strong>, som bygger förtroende i en bransch där man köper av personer.</li>
+</ul>
+<h2>Teknisk SEO</h2>
+<ul>
+<li><strong>Sökordsstruktur för branschen.</strong> Titlar, rubriker och brödtext täcker både breda sökningar (krafttransformator, högspänningstransformator, transformatorservice) och nischade (transformatorprovning, SFRA-mätning, lindningsresistans, omkoppling av transformator, flytt av transformator).</li>
+<li><strong>Semantisk HTML5</strong> med en logisk rubrikhierarki (H1–H3) och ankarlänkar till varje tjänst.</li>
+<li><strong>Strukturerad data.</strong> Schema.org <code>LocalBusiness</code> med adress, telefon, e-post och verksamhetsområde, så att Google och AI-tjänster förstår vem företaget är och var det verkar.</li>
+<li><strong>Metadata och Open Graph</strong> med beskrivande titel och metabeskrivning, och en egen delningsbild.</li>
+<li><strong>Snabb och lätt front-end.</strong> Statisk sajt, SVG-grafik och få externa resurser, byggt för bra Core Web Vitals även på mobilnät ute i fält.</li>
+</ul>
+<h2>Lokal SEO</h2>
+<ul>
+<li><strong>Tydlig geografisk relevans.</strong> Jonstorp, Skåne och nordvästra Skåne nämns där det hör hemma, och verksamhetsområdet Sverige, Danmark och Norge beskrivs per land.</li>
+<li><strong>Konsekventa NAP-uppgifter</strong> (namn, adress, telefon) på sajten och i den strukturerade datan, med länk till adressen i Google Maps.</li>
+<li><strong>Underlag för Google Business Profile</strong>, så att företaget kan synas i kartan och för sökningar i närområdet.</li>
+</ul>
+<h2>Konvertering (CRO)</h2>
+<ul>
+<li><strong>Två tydliga CTA:er överst:</strong> "Diskutera ert projekt" och klick-för-att-ringa direkt till projektledaren.</li>
+<li><strong>Ett formulär byggt för rätt underlag.</strong> Typ av uppdrag väljs i en lista, och hjälptexten ber om märkeffekt, spänningsnivå, plats och tidpunkt. Färre fält, men bättre förfrågningar.</li>
+<li><strong>Spamskydd utan krångel</strong> med ett dolt honeypot-fält i stället för captcha.</li>
+<li><strong>Kontaktuppgifter</strong> till en namngiven person, inte en anonym info-adress.</li>
+</ul>
+<h2>Resultatet</h2>
+<p>En modern, snabb och tekniskt precis sajt som visar KEKSAB som specialister på krafttransformatorer, syns på branschens sökord och gör det enkelt för elkraftbolag att skicka en förfrågan som går att agera på direkt.</p>
+<aside class="callout">
+  <h2 class="h-md">Är ni ett tekniskt B2B-företag?</h2>
+  <p>Vi bygger sajter som förklarar avancerade tjänster begripligt, syns på branschens sökord och ger förfrågningar. Första samtalet är gratis och tar 20 minuter.</p>
+  <p><a class="btn btn-signal" href="/#projekt">Berätta om ditt projekt</a></p>
+  <p><a class="link-arrow" href="/#analys">Analysera er nuvarande sajt gratis</a></p>
+</aside>`,
+  },
+  {
     slug: '/referenser/voccleaning/', file: 'referenser/voccleaning/index.html', updated: '2026-11-21',
     client: 'Voccleaning Sweden AB',
     title: 'Voccleaning: ny hemsida byggd för förfrågningar, Google och AI-sök',
