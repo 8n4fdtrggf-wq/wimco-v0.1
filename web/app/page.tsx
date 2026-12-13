@@ -2,7 +2,6 @@ import * as content from '@/content/site';
 import { SiteNav } from '@/components/nav/SiteNav';
 import { Motion } from '@/components/motion/Motion';
 import { Hero } from '@/components/sections/Hero';
-import { Stations } from '@/components/sections/Stations';
 import { Build } from '@/components/sections/Build';
 import { Work } from '@/components/sections/Work';
 import { Kollen } from '@/components/sections/Kollen';
@@ -73,7 +72,7 @@ function StructuredData() {
 
 /**
  * The start page reads as one running Wimco Score report (docs/redesign/BRIEF.md):
- * a scan in progress → what is measured → what we do → references → the company → questions → your turn.
+ * a scan in progress → references → what we do → references → the company → questions → your turn.
  */
 export default function Page() {
   const { stations, contact } = content;
@@ -88,7 +87,6 @@ export default function Page() {
       <main id="main">
         <Hero content={content.hero} stations={stations} analyse={heroAnalyse} campaign={content.campaign} />
         <Work content={content.work} />
-        <Stations content={content.stationsSection} stations={stations} />
         <Build content={content.build} />
         <Kollen content={content.kollenTeaser} areas={AREAS} />
         <About company={contact.company} process={content.process} />

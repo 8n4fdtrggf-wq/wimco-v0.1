@@ -38,7 +38,7 @@ export const nav: NavContent = {
   homePageLabel: 'Wimco, till startsidan',
   label: 'Huvudmeny',
   links: [
-    { id: 'stationer', label: 'Wimco Score', href: '#stationer' },
+    { id: 'top', label: 'Wimco Score', href: '#analys' },
     { id: 'tjanster', label: 'Tjänster', href: '#tjanster' },
     { id: 'referenser', label: 'Referenser', href: '#referenser' },
     { id: 'om-wimco', label: 'Om oss', href: '#om-wimco' },
