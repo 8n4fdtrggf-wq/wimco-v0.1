@@ -87,9 +87,9 @@ export default function Page() {
       <SiteNav content={content.nav} />
       <main id="main">
         <Hero content={content.hero} stations={stations} analyse={heroAnalyse} campaign={content.campaign} />
+        <Work content={content.work} />
         <Stations content={content.stationsSection} stations={stations} />
         <Build content={content.build} />
-        <Work content={content.work} />
         <Kollen content={content.kollenTeaser} areas={AREAS} />
         <About company={contact.company} process={content.process} />
         <Faq content={content.faq} />
