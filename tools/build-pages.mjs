@@ -502,6 +502,18 @@ page({
 // lägg till mätvärden och kundcitat här först när de finns och kunden godkänt dem.
 const CASES = [
   {
+    slug: '/referenser/hermansson/', file: 'referenser/hermansson/index.html', updated: '2026-12-13',
+    client: 'Systrarna Hermansson Fastighetsförvaltning AB',
+    title: 'Systrarna Hermansson – ny webbplats för bostadssökande och hyresgäster',
+    h1: 'Systrarna Hermansson gör det enklare att söka och hyra bostad.',
+    description: 'En fullt redigerbar fastighetssajt med lokal SEO och tydliga vägar till lediga lägenheter, intresseanmälan och felanmälan.',
+    lead: 'Systrarna Hermansson förvaltar 324 lägenheter i Örebro och Västerås. Vi moderniserade webbplatsen kring två frågor: söker du bostad eller bor du redan här?',
+    body: `<dl class="case-facts"><div><dt>Kund</dt><dd>Systrarna Hermansson Fastighetsförvaltning AB</dd></div><div><dt>Vi gjorde</dt><dd>Webbdesign, informationsarkitektur, lokal SEO, CRO och CMS</dd></div></dl>
+<h2>Från ledigt objekt till intresseanmälan</h2><p>Entrén för bostadssökande samlar lediga lägenheter, fastigheter och intresseanmälan. Befintliga hyresgäster har egna genvägar till felanmälan, jour och Mitt Hem. Det är kärnan i CRO-arbetet: varje besökare får en tydlig väg till sitt ärende, även på mobil.</p>
+<h2>Lokal SEO och ett redigerbart CMS</h2><p>Sidtiteln kopplar hyreslägenheter till Örebro och Västerås. Beskrivande rubriker och internlänkar gör innehållet lätt att navigera. I det fullt redigerbara publiceringsverktyget kan förvaltningen själv uppdatera objekt och publicera nyheter på anslagstavlan.</p>
+<p><a href="https://hermanssonfast.se/">Besök hermanssonfast.se</a></p>`,
+  },
+  {
     slug: '/referenser/voccleaning/', file: 'referenser/voccleaning/index.html', updated: '2026-11-21',
     client: 'Voccleaning Sweden AB',
     title: 'Voccleaning: ny hemsida byggd för förfrågningar, Google och AI-sök',
