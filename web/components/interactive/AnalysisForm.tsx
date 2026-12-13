@@ -46,6 +46,32 @@ const looksLikeUrl = (raw: string) => {
  * Same contract and analytics events as the previous start page (analysis_start / _complete /
  * _error / _cancel), the same Turnstile check, and the same ?url=…&prev=… prefill from reminder mails.
  */
+/**
+ * Varifrån kom besökaren? Skickas med analysen så att Wimco ser om den kom från en annons.
+ * Bara annonsparametrar i adressen och hänvisande domän, inga cookies eller identiteter.
+ */
+function visitSource() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    let ref = '';
+    if (document.referrer) {
+      const r = new URL(document.referrer);
+      if (r.host !== window.location.host) ref = r.host;
+    }
+    return {
+      ref,
+      utm_source: q.get('utm_source') || '',
+      utm_medium: q.get('utm_medium') || '',
+      utm_campaign: q.get('utm_campaign') || '',
+      gclid: q.has('gclid') || q.has('gbraid') || q.has('wbraid'),
+      fbclid: q.has('fbclid'),
+      page: window.location.pathname,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export function AnalysisForm({ content }: { content: AnalyseContent }) {
   const [phase, setPhase] = useState<Phase>('idle');
   const [title, setTitle] = useState('');
@@ -130,7 +156,7 @@ export function AnalysisForm({ content }: { content: AnalyseContent }) {
         signal: ctrl.signal,
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/x-ndjson' },
-        body: JSON.stringify({ url: raw, prev: prevId, turnstileToken: token, company_site: honeypot }),
+        body: JSON.stringify({ url: raw, prev: prevId, turnstileToken: token, company_site: honeypot, src: visitSource() }),
       });
     } catch {
       if (ctrl.signal.aborted) return;
