@@ -886,12 +886,12 @@ const urls = [
   ['/', '1.0'], ['/e-handelskollen/', '0.9'], ['/tillganglighet/', '0.9'], ['/wimco-score/', '0.8'], ['/guider/', '0.7'],
   ...GUIDES.map((g) => [g.slug, '0.6']), ['/blogg/hur-mycket-kostar-en-hemsida', '0.6'],
   ...CASES.map((c) => [c.slug, '0.7']),
-  ['/tjanster/', '0.9'], ...LANDINGS.map((l) => [l.slug, '0.8']),
+  ['/referenser/', '0.9'], ['/tjanster/', '0.9'], ...LANDINGS.map((l) => [l.slug, '0.8']),
   ['/integritet/', '0.2'],
 ];
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(([u, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${(CASES.find((c) => c.slug === u) ?? GUIDES.find((g) => g.slug === u))?.updated ?? (u === '/tjanster/' || landingBySlug[u] ? '2026-12-13' : u.includes('kostar') ? '2026-09-29' : u === '/tillganglighet/' ? '2026-10-23' : u === '/e-handelskollen/' ? '2026-10-24' : TODAY)}</lastmod><priority>${p}</priority></url>`).join('\n')}
+${urls.map(([u, p]) => `  <url><loc>${SITE}${u}</loc><lastmod>${(CASES.find((c) => c.slug === u) ?? GUIDES.find((g) => g.slug === u))?.updated ?? (u === '/tjanster/' || u === '/referenser/' || landingBySlug[u] ? '2026-12-13' : u.includes('kostar') ? '2026-09-29' : u === '/tillganglighet/' ? '2026-10-23' : u === '/e-handelskollen/' ? '2026-10-24' : TODAY)}</lastmod><priority>${p}</priority></url>`).join('\n')}
 </urlset>
 `);
 console.log('Sidor genererade.');

@@ -3,17 +3,33 @@
 import { useEffect, useRef } from 'react';
 import type { WorkContent, WorkItem } from '@/content/types';
 import { cx } from '@/lib/css';
+import { rankByRevenue } from '@/lib/work';
 import styles from './Work.module.css';
 
 /**
  * Referenser som en scroll stack: ett stort kort per case. Korten är sticky, så nästa kort glider
  * upp och lägger sig ovanpå när man scrollar, och de underliggande krymper lite bakåt.
  * Staplingen sköts av CSS (position: sticky); skriptet lägger bara till krympningen och stängs av
- * vid prefers-reduced-motion. Innehållet kommer från content/site.ts (work.items).
+ * vid prefers-reduced-motion. Innehållet kommer från content/site.ts (work.items), rangordnat efter
+ * kundens omsättning. Startsidan visar de `homeCount` största och länkar till /referenser/ (variant "all").
  */
-export function Work({ content }: { content: WorkContent }) {
+export function Work({
+  content,
+  variant = 'home',
+  title,
+  lede,
+}: {
+  content: WorkContent;
+  variant?: 'home' | 'all';
+  title?: string;
+  lede?: string;
+}) {
   const listRef = useRef<HTMLOListElement>(null);
-  const total = content.items.length;
+  const ranked = rankByRevenue(content.items);
+  const items = variant === 'home' ? ranked.slice(0, content.homeCount) : ranked;
+  const total = items.length;
+  const more = variant === 'home' && ranked.length > items.length;
+  const Heading = variant === 'all' ? 'h1' : 'h2';
 
   useEffect(() => {
     const list = listRef.current;
@@ -58,23 +74,32 @@ export function Work({ content }: { content: WorkContent }) {
     <section id="referenser" className={cx('section', styles.work)} aria-labelledby="referenser-title">
       <div className="wrap">
         <div className={styles.head}>
-          <h2 id="referenser-title" className={styles.title} data-rise="">
-            {content.title}
-          </h2>
-          {content.lede && (
+          <Heading id="referenser-title" className={cx(styles.title, variant === 'all' && styles.pageTitle)} data-rise="">
+            {title ?? content.title}
+          </Heading>
+          {(lede ?? content.lede) && (
             <p className={styles.lede} data-rise="">
-              {content.lede}
+              {lede ?? content.lede}
             </p>
           )}
         </div>
 
         <ol ref={listRef} className={styles.stack} aria-label={content.listLabel}>
-          {content.items.map((item, i) => (
+          {items.map((item, i) => (
             <li key={item.id} className={styles.slot} data-slot="" style={{ ['--i' as string]: i }}>
-              <Card item={item} index={i} total={total} content={content} />
+              <Card item={item} index={i} total={total} content={content} level={variant === 'all' ? 'h2' : 'h3'} />
             </li>
           ))}
         </ol>
+
+        {more && (
+          <p className={styles.allWrap}>
+            <a className={styles.all} href={content.all.href}>
+              {content.all.label.replace('{count}', String(ranked.length))}
+              <i aria-hidden="true">→</i>
+            </a>
+          </p>
+        )}
 
         <a className={styles.next} href={content.next.cta.href}>
           <span>
@@ -91,7 +116,8 @@ export function Work({ content }: { content: WorkContent }) {
   );
 }
 
-function Card({ item, index, total, content }: { item: WorkItem; index: number; total: number; content: WorkContent }) {
+function Card({ item, index, total, content, level }: { item: WorkItem; index: number; total: number; content: WorkContent; level: 'h2' | 'h3' }) {
+  const Name = level;
   const phone = item.frame === 'phone';
   const label = content.screenLabel.replace('{name}', item.name);
   const img = (
@@ -130,9 +156,9 @@ function Card({ item, index, total, content }: { item: WorkItem; index: number; 
           </span>
           <span>{item.about}</span>
         </p>
-        <h3 id={`case-${item.id}`} className={styles.name}>
+        <Name id={`case-${item.id}`} className={styles.name}>
           {item.caseHref ? <a href={item.caseHref}>{item.name}</a> : item.name}
-        </h3>
+        </Name>
         {item.summary && <p className={styles.summary}>{item.summary}</p>}
         <ul className={styles.did} aria-label={`${content.didLabel}: ${item.name}`}>
           {item.did.map((d) => (

@@ -34,6 +34,7 @@ const PAGES = [
   { dir: 'tillganglighet', path: '/tillganglighet/' },
   { dir: 'e-handelskollen', path: '/e-handelskollen/' },
   { dir: 'wimco-score', path: '/wimco-score/' },
+  { dir: 'referenser', path: '/referenser/' },
 ];
 
 // 1. Copy the build

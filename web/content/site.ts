@@ -40,7 +40,7 @@ export const nav: NavContent = {
   links: [
     { id: 'top', label: 'Wimco Score', href: '#analys' },
     { id: 'tjanster', label: 'Tjänster', href: '#tjanster' },
-    { id: 'referenser', label: 'Referenser', href: '#referenser' },
+    { id: 'referenser', label: 'Referenser', href: '#referenser', page: 'referenser' },
     { id: 'om-wimco', label: 'Om oss', href: '#om-wimco' },
     { label: 'E-handelskollen', href: '/e-handelskollen/', page: 'kollen' },
     { label: 'Guider', href: '/guider/' },
@@ -233,8 +233,10 @@ export const build: BuildContent = {
 };
 
 /**
- * Referenser. To add one: put a tall screenshot (800 px wide or more) in
- * public/assets/img/referenser/, add an object to `items`, and run `npm run build:home`.
+ * Referenser. To add one: put a desktop screenshot (about 1568×934, webp) in public/assets/img/referenser/,
+ * add an object to `items` with the client's latest turnover in `revenue` (allabolag.se), write the case
+ * page in tools/build-pages.mjs (CASES), and run `npm run build:home`. The site ranks the cases by
+ * turnover: the largest clients first, and the start page shows the top `homeCount`.
  */
 export const work: WorkContent = {
   title: 'Se vad vi har byggt åt andra.',
@@ -250,6 +252,15 @@ export const work: WorkContent = {
     body: 'Första samtalet är gratis och tar 20 minuter.',
     cta: { label: 'Berätta om ditt projekt', href: '#projekt' },
   },
+  homeCount: 3,
+  all: { label: 'Se alla {count} referenser', href: '/referenser/' },
+  page: {
+    title: 'Alla referenser.',
+    lede: 'Hemsidor, SEO, konvertering och appar som vi har byggt åt svenska företag. Klicka in på ett case för att se exakt vad vi gjorde.',
+    metaTitle: 'Referenser: hemsidor, SEO och CRO vi har byggt | Wimco',
+    metaDescription: 'Se Wimcos referenser: moderniserade hemsidor, teknisk och lokal SEO, konverteringsoptimering och appar åt fastighetsbolag, industri och serviceföretag.',
+  },
+  // Ordningen här spelar ingen roll: sajten sorterar efter revenue (störst omsättning först).
   items: [
     {
       id: 'hermansson',
@@ -258,6 +269,7 @@ export const work: WorkContent = {
       host: 'hermanssonfast.se',
       href: 'https://hermanssonfast.se/',
       caseHref: '/referenser/hermansson/',
+      revenue: { tkr: 33240, year: 2025 },
       did: ['Modernisering', 'Lokal SEO', 'CRO', 'CMS', 'Mobile first'],
       summary: 'Moderniserad sajt med två tydliga flöden, för bostadssökande och för hyresgäster. Lokal SEO för Örebro och Västerås, och ett CMS där förvaltningen ändrar allt själv.',
       image: { src: '/assets/img/referenser/hermansson-hero.webp', width: 1568, height: 934 },
@@ -286,6 +298,7 @@ export const work: WorkContent = {
       host: 'keksab.se',
       // Lägg till href: 'https://keksab.se/' när den nya sajten är lanserad, så visas länken "Besök sajten".
       caseHref: '/referenser/keksab/',
+      revenue: { tkr: 1565, year: 2025 },
       summary: 'Ny sajt för specialister på krafttransformatorer: teknisk SEO på montage, provning och SFRA, lokal SEO från Skåne till Norden och ett förfrågningsformulär som ger rätt underlag direkt.',
       did: ['Ny sajt', 'Teknisk SEO', 'Lokal SEO', 'CRO', 'Strukturerad data'],
       image: { src: '/assets/img/referenser/keksab-hero.webp', width: 1568, height: 934 },
@@ -297,6 +310,7 @@ export const work: WorkContent = {
       host: 'voccleaning.se',
       // Lägg till href: 'https://voccleaning.se/' när sajten är lanserad, så visas länken "Besök sajten".
       caseHref: '/referenser/voccleaning/',
+      revenue: { tkr: 3242, year: 2025 },
       did: ['Design', 'Utveckling', 'CRO', 'SEO', 'AI-synlighet'],
       summary: 'Ny sajt som förklarar VOC- och luktrening på några sekunder, rankar på industrins tekniska sökord och går att läsa för ChatGPT och Googles AI-översikter.',
       image: { src: '/assets/img/referenser/voccleaning-hero.webp', width: 1568, height: 934 },
@@ -524,7 +538,7 @@ export const contact: ContactContent = {
     email: 'hej@wimco.se',
     phone: '070-094 54 80',
     phoneHref: '+46700945480',
-    morePhones: [{ phone: '072-218 05 09', phoneHref: '+46722180509' }],
+    morePhones: [],
     copy: 'Kopiera',
     copied: 'Kopierad',
     copyEmailLabel: 'Kopiera e-postadressen',
@@ -540,7 +554,6 @@ export const footer: FooterContent = {
       links: [
         { label: 'hej@wimco.se', href: 'mailto:hej@wimco.se' },
         { label: '070-094 54 80', href: 'tel:+46700945480' },
-        { label: '072-218 05 09', href: 'tel:+46722180509' },
       ],
     },
     {
