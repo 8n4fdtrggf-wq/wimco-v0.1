@@ -4,8 +4,6 @@ import { Motion } from '@/components/motion/Motion';
 import { Hero } from '@/components/sections/Hero';
 import { Build } from '@/components/sections/Build';
 import { Work } from '@/components/sections/Work';
-import { Kollen } from '@/components/sections/Kollen';
-import { AREAS } from '../../lib/kollen/catalog.js';
 import { About } from '@/components/sections/About';
 import { Faq } from '@/components/sections/Faq';
 import { Close } from '@/components/sections/Close';
@@ -88,7 +86,6 @@ export default function Page() {
         <Hero content={content.hero} stations={stations} analyse={heroAnalyse} campaign={content.campaign} />
         <Work content={content.work} />
         <Build content={content.build} />
-        <Kollen content={content.kollenTeaser} areas={AREAS} />
         <About company={contact.company} process={content.process} />
         <Faq content={content.faq} />
         <Close content={contact} stations={stations} campaign={content.campaign} />
