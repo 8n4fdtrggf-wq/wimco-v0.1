@@ -656,6 +656,31 @@ const CASES = [
 </aside>`,
   },
   {
+    slug: '/referenser/fornasa/', file: 'referenser/fornasa/index.html', updated: '2026-12-15',
+    client: 'Fornåsa Fastigheter',
+    title: 'Fornåsa Fastigheter: visuell identitet och logokoncept | Wimco',
+    h1: 'Fornåsa Fastigheter: ett tydligt grafiskt uttryck för ett fastighetsbolag.',
+    description: 'Kort case om hur Wimco tog fram ett logokoncept och en visuell riktning för Fornåsa Fastigheter, med ett skalbart uttryck för webb och framtida kommunikation.',
+    lead: 'Fornåsa Fastigheter ville utveckla ett tydligare visuellt uttryck för sitt fastighetsbolag. Vi tog fram tre logokoncept och en riktning som fungerar i både stor och liten storlek.',
+    body: `<dl class="case-facts">
+<div><dt>Kund</dt><dd>Fornåsa Fastigheter</dd></div>
+<div><dt>Bransch</dt><dd>Fastigheter och fastighetsförvaltning</dd></div>
+<div><dt>Vi gjorde</dt><dd>Visuell identitet, logokoncept och grafisk design</dd></div>
+</dl>
+<h2>Uppdraget</h2>
+<p>Fornåsa Fastigheter ville utveckla ett mer sammanhållet uttryck för sitt fastighetsbolag. Målet var en logotyp och en grafisk riktning som känns professionell, fungerar på en fastighetssajt och går att använda i framtida material.</p>
+<h2>Tre logokoncept</h2>
+<p>Vi tog fram tre riktningar med olika tolkningar av tak, hus och fastigheter. Varje koncept testades i flera storlekar för att säkerställa att symbolen fungerar lika bra i en sidhuvudlogotyp som i ett litet digitalt format.</p>
+<figure><img src="/assets/img/referenser/fornasa-concepts.png" width="1600" height="960" alt="Tre logokoncept för Fornåsa Fastigheter" loading="lazy"><figcaption>Logokoncept framtagna för Fornåsa Fastigheter.</figcaption></figure>
+<h2>Resultatet</h2>
+<p>Ett professionellt underlag för nästa steg i Fornåsa Fastigheters visuella identitet – med en tydlig riktning för logotyp, färg, typografi och hur varumärket kan synas i webb och kommunikation.</p>
+<aside class="callout">
+  <h2 class="h-md">Behöver ni utveckla ert uttryck?</h2>
+  <p>Wimco hjälper företag med visuell identitet, hemsidor och grafisk design som hänger ihop från första intryck till kontakt.</p>
+  <p><a class="btn btn-signal" href="/#projekt">Berätta om ert projekt</a></p>
+</aside>`,
+  },
+  {
     slug: '/referenser/runda/', file: 'referenser/runda/index.html', updated: '2026-11-23',
     client: 'Runda (koncept av Wimco)', concept: true,
     styles: ['/assets/css/runda.css'], scripts: ['/assets/js/runda.js'],

@@ -42,7 +42,6 @@ export const nav: NavContent = {
     { id: 'tjanster', label: 'Tjänster', href: '#tjanster' },
     { id: 'referenser', label: 'Senaste projekt', href: '#referenser', page: 'referenser' },
     { id: 'om-wimco', label: 'Om oss', href: '#om-wimco' },
-    { label: 'E-handelskollen', href: '/e-handelskollen/', page: 'kollen' },
     { label: 'Guider', href: '/guider/' },
     { id: 'faq', label: 'Frågor', href: '#faq' },
   ],
@@ -227,6 +226,13 @@ export const build: BuildContent = {
       examples: ['Google Ads', 'Meta-annonser', 'Mätning och rapport'],
       time: 'Månadsvis',
     },
+    {
+      service: 'hemsidor',
+      name: 'Visuell identitet',
+      what: 'Ett tydligt visuellt uttryck som gör företaget lättare att känna igen och välja – från logotyp till webb och material.',
+      examples: ['Logotyp och färgpalett', 'Typografi och grafiskt uttryck', 'Material för webb och sociala medier'],
+      time: 'Efter omfattning',
+    },
   ],
   cta: { label: 'Berätta om ditt projekt', href: '#projekt' },
   all: { label: 'Alla tjänster och branscher', href: '/tjanster/' },
@@ -375,6 +381,16 @@ export const work: WorkContent = {
         { kind: 'load', title: 'Automatiskt', label: 'Fakturaunderlag', done: 'Skapat' },
         { kind: 'checklist', title: 'Vi gjorde', items: ['UX', 'UI-design', 'Prototyp', 'Automation'] },
       ],
+    },
+    {
+      id: 'fornasa',
+      name: 'Fornåsa Fastigheter',
+      about: 'Fastighetsbolag i Fornåsa',
+      host: 'Fornåsa Fastigheter',
+      caseHref: '/referenser/fornasa/',
+      did: ['Visuell identitet', 'Logokoncept', 'Grafisk design'],
+      summary: 'Kort grafiskt koncept för ett fastighetsbolag: tre logoriktningar med ett tydligt, skalbart uttryck för webb och framtida material.',
+      image: { src: '/assets/img/referenser/fornasa-concepts.png', width: 1600, height: 960 },
     },
   ],
 };
@@ -571,7 +587,6 @@ export const footer: FooterContent = {
     {
       title: 'Läs mer',
       links: [
-        { label: 'E-handelskollen', href: '/e-handelskollen/' },
         { label: 'Tillgänglighet för e-handel', href: '/tillganglighet/' },
         { label: 'Guider', href: '/guider/' },
         { label: 'Så fungerar Wimco Score', href: '/wimco-score/' },
