@@ -598,7 +598,7 @@ export const footer: FooterContent = {
     },
   ],
   consentLabel: 'Cookieinställningar',
-  legal: '© 2026 Wimco · Godkänd för F-skatt',
+  legal: '© 2026 Wimco · Enskild näringsverksamhet · Godkänd för F-skatt',
 };
 
 export const consent: ConsentContent = {
