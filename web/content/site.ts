@@ -40,7 +40,7 @@ export const nav: NavContent = {
   links: [
     { id: 'top', label: 'Wimco Score', href: '#analys' },
     { id: 'tjanster', label: 'Tjänster', href: '#tjanster' },
-    { id: 'referenser', label: 'Referenser', href: '#referenser', page: 'referenser' },
+    { id: 'referenser', label: 'Senaste projekt', href: '#referenser', page: 'referenser' },
     { id: 'om-wimco', label: 'Om oss', href: '#om-wimco' },
     { label: 'E-handelskollen', href: '/e-handelskollen/', page: 'kollen' },
     { label: 'Guider', href: '/guider/' },
@@ -239,9 +239,9 @@ export const build: BuildContent = {
  * turnover: the largest clients first, and the start page shows the top `homeCount`.
  */
 export const work: WorkContent = {
-  title: 'Se vad vi har byggt åt andra.',
-  lede: 'Riktiga sajter för riktiga företag. Varje case visar vad vi gjorde: design, teknik, SEO och konvertering.',
-  listLabel: 'Referenser',
+  title: 'Senaste projekt',
+  lede: 'Här är ett av våra senaste projekt. Fler kommer löpande.',
+  listLabel: 'Senaste projekt',
   didLabel: 'Vi gjorde',
   visit: 'Besök sajten',
   readCase: 'Läs caset',
@@ -252,7 +252,7 @@ export const work: WorkContent = {
     body: 'Första samtalet är gratis och tar 20 minuter.',
     cta: { label: 'Berätta om ditt projekt', href: '#projekt' },
   },
-  homeCount: 3,
+  homeCount: 1,
   all: { label: 'Se alla {count} referenser', href: '/referenser/' },
   page: {
     title: 'Alla referenser.',
